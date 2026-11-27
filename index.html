@@ -188,11 +188,11 @@ big{font-size:1.4em}
       <div class="output-line"><span class="prompt">$</span> <span class="cmd">sudo apt install ripgrep fd-find bat fzf</span></div>
       <div class="output-line dim">  Debian / Ubuntu · some names differ (fd-find, batcat)</div>
       <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">cargo install gittype du-dust</span></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">cargo install gittype</span></div>
       <div class="output-line dim">  Rust tools, straight from crates.io</div>
     </div>
     <div class="spacer-sm"></div>
-    <div class="fade-in-delay msg-warning"><span class="prefix">!</span>Don't install all 22 at once. Start with eza, fzf, bat — add one per week.</div>
+    <div class="fade-in-delay msg-warning"><span class="prefix">!</span>Don't install all 19 at once. Start with eza, fzf, bat — add one per week.</div>
     <div class="fade-in-delay two-col">
       <span class="label">Shell hook:</span><span class="value">eval "$(zoxide init bash)" · starship</span>
       <span class="label">Aliases:</span><span class="value">~/.bashrc · ~/.zshrc · $PROFILE</span>
@@ -551,40 +551,10 @@ big{font-size:1.4em}
   </div>
 </div>
 
-<!-- SLIDE 13: tldr -->
-<div class="slide" data-slide="13" data-title="tldr">
-  <div class="slide-content">
-    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">tldr tar</span></div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay output">
-      <div class="output-line data">tldr</div>
-      <div class="output-line dim">Simplified man pages — examples first, no wall of flags</div>
-    </div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay output" style="font-size:clamp(.7rem,1.1vw,.85rem)">
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">tldr tar</span></div>
-      <div class="output-line data">  tar -czf archive.tar.gz dir/   # create</div>
-      <div class="output-line data">  tar -xf archive.tar.gz         # extract</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">tldr --update</span></div>
-      <div class="output-line dim">  Refresh the local page cache</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">tldr -p linux rsync</span></div>
-      <div class="output-line dim">  Platform-specific examples</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">tldr git rebase</span></div>
-      <div class="output-line dim">  Multi-word pages for subcommands</div>
-    </div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay two-col">
-      <span class="label">Replaces:</span><span class="value">man · --help · Stack Overflow</span>
-      <span class="label">Client:</span><span class="value">tealdeer (fast Rust client)</span>
-    </div>
-  </div>
-</div>
+
 
 <!-- SLIDE 14: btop4win -->
-<div class="slide" data-slide="14" data-title="btop4win">
+<div class="slide" data-slide="13" data-title="btop4win">
   <div class="slide-content" style="text-align:center">
     <div class="fade-in-delay" style="text-align:left;display:inline-block;width:100%;max-width:600px">
       <div><span class="prompt">$</span> <span class="cmd">btop4win</span></div>
@@ -622,74 +592,12 @@ big{font-size:1.4em}
   </div>
 </div>
 
-<!-- SLIDE 15: procs -->
-<div class="slide" data-slide="15" data-title="procs">
-  <div class="slide-content">
-    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">procs</span></div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay output">
-      <div class="output-line data">procs</div>
-      <div class="output-line dim">Modern ps — color, tree view, readable columns</div>
-    </div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay output" style="font-size:clamp(.7rem,1.1vw,.85rem)">
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">procs</span></div>
-      <div class="output-line data">  PID  USER    CPU  MEM  COMMAND</div>
-      <div class="output-line data">  142  mithun  2.1  4.5  code</div>
-      <div class="output-line data">  203  mithun  1.8  2.1  firefox</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">procs --tree</span></div>
-      <div class="output-line dim">  Parent/child process tree</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">procs firefox</span></div>
-      <div class="output-line dim">  Filter by name, user, or port</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">procs --sortd cpu</span></div>
-      <div class="output-line dim">  Sort by CPU, descending</div>
-    </div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay two-col">
-      <span class="label">Replaces:</span><span class="value">ps aux · top</span>
-      <span class="label">Install:</span><span class="value">brew · cargo install procs</span>
-    </div>
-  </div>
-</div>
 
-<!-- SLIDE 16: dust -->
-<div class="slide" data-slide="16" data-title="dust">
-  <div class="slide-content">
-    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">dust</span></div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay output">
-      <div class="output-line data">dust</div>
-      <div class="output-line dim">Intuitive du — a tree and bar chart of what's eating disk</div>
-    </div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay output" style="font-size:clamp(.7rem,1.1vw,.85rem)">
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">dust</span></div>
-      <div class="output-line data">  12G ┌── node_modules</div>
-      <div class="output-line data">   4G ├── target</div>
-      <div class="output-line data"> 800M └── .git</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">dust -d 2</span></div>
-      <div class="output-line dim">  Limit the tree depth</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">dust -r</span></div>
-      <div class="output-line dim">  Reverse — smallest first</div>
-      <div class="spacer-sm"></div>
-      <div class="output-line"><span class="prompt">$</span> <span class="cmd">dust ~/Downloads</span></div>
-      <div class="output-line dim">  Inspect a specific directory</div>
-    </div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay two-col">
-      <span class="label">Replaces:</span><span class="value">du -sh * | sort -h</span>
-      <span class="label">Crate:</span><span class="value">du-dust · binary: dust</span>
-    </div>
-  </div>
-</div>
+
+
 
 <!-- SLIDE 17: kew -->
-<div class="slide" data-slide="17" data-title="kew">
+<div class="slide" data-slide="14" data-title="kew">
   <div class="slide-content" style="text-align:center">
     <div class="fade-in-delay" style="text-align:left;display:inline-block;width:100%;max-width:600px">
       <div><span class="prompt">$</span> <span class="cmd">kew</span></div>
@@ -729,7 +637,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 14: Helix -->
-<div class="slide" data-slide="18" data-title="Helix">
+<div class="slide" data-slide="15" data-title="Helix">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">hx</span></div>
     <div class="spacer-sm"></div>
@@ -769,7 +677,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 15: Vim -->
-<div class="slide" data-slide="19" data-title="Vim">
+<div class="slide" data-slide="16" data-title="Vim">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">vim</span></div>
     <div class="spacer-sm"></div>
@@ -803,7 +711,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 16: Neovim -->
-<div class="slide" data-slide="20" data-title="Neovim">
+<div class="slide" data-slide="17" data-title="Neovim">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">nvim</span></div>
     <div class="spacer-sm"></div>
@@ -837,7 +745,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 17: gittype -->
-<div class="slide" data-slide="21" data-title="gittype">
+<div class="slide" data-slide="18" data-title="gittype">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">gittype</span></div>
     <div class="spacer-sm"></div>
@@ -877,7 +785,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 18: serie -->
-<div class="slide" data-slide="22" data-title="serie">
+<div class="slide" data-slide="19" data-title="serie">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">serie</span></div>
     <div class="spacer-sm"></div>
@@ -916,7 +824,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 19: jq -->
-<div class="slide" data-slide="23" data-title="jq">
+<div class="slide" data-slide="20" data-title="jq">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">jq .</span></div>
     <div class="spacer-sm"></div>
@@ -950,7 +858,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 24: starship -->
-<div class="slide" data-slide="24" data-title="starship">
+<div class="slide" data-slide="21" data-title="starship">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">starship init bash</span></div>
     <div class="spacer-sm"></div>
@@ -987,7 +895,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 25: HONORABLE MENTIONS -->
-<div class="slide" data-slide="25" data-title="honorable mentions">
+<div class="slide" data-slide="22" data-title="honorable mentions">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">ls ~/bin/honorable-mentions</span></div>
     <div class="spacer-sm"></div>
@@ -1015,7 +923,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 26: Q&A -->
-<div class="slide" data-slide="26" data-title="Q&amp;A">
+<div class="slide" data-slide="23" data-title="Q&amp;A">
   <div class="slide-content" style="text-align:center">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">./qa --session</span></div>
     <div class="spacer"></div>
@@ -1034,13 +942,13 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 27: RECAP -->
-<div class="slide end-slide" data-slide="27" data-title="recap">
+<div class="slide end-slide" data-slide="24" data-title="recap">
   <div class="slide-content" style="text-align:center;height:100%;padding-top:0">
     <div class="scroll-up">
       <div class="scroll-content">
         <div style="font-size:clamp(.9rem,1.4vw,1.1rem);color:#00ff4166;margin-bottom:18px">
           <div class="output-line dim">[SESSION LOG] 2026-09-01</div>
-          <div class="output-line dim">> 22 tools + 8 honorable mentions · recap + install notes</div>
+          <div class="output-line dim">> 19 tools + 8 honorable mentions · recap + install notes</div>
           <div class="output-line dim">> scroll to read · mouse wheel or ↑ ↓</div>
         </div>
         <div class="divider"></div>
@@ -1055,10 +963,7 @@ big{font-size:1.4em}
           <div class="row"><span class="name">lazygit</span><span class="meta">git TUI · jesseduffield/lazygit</span></div>
           <div class="row"><span class="name">glow</span><span class="meta">render Markdown in-terminal · charmbracelet/glow</span></div>
           <div class="row"><span class="name">bat</span><span class="meta">cat + syntax highlight · sharkdp/bat</span></div>
-          <div class="row"><span class="name">tldr</span><span class="meta">example-first man pages · tealdeer · tldr.sh</span></div>
           <div class="row"><span class="name">btop4win</span><span class="meta">Windows port of btop system monitor</span></div>
-          <div class="row"><span class="name">procs</span><span class="meta">modern ps · color, tree, filters · dalance/procs</span></div>
-          <div class="row"><span class="name">dust</span><span class="meta">intuitive du · bootandy/dust</span></div>
           <div class="row"><span class="name">kew</span><span class="meta">terminal music player · keyboard TUI</span></div>
           <div class="row"><span class="name">helix</span><span class="meta">modal editor, built-in LSP · hx · helix-editor.com</span></div>
           <div class="row"><span class="name">vim</span><span class="meta">classic modal editor · vimtutor · vim.org</span></div>
@@ -1071,9 +976,9 @@ big{font-size:1.4em}
         <div class="spacer-sm"></div>
         <div class="end-install">
           <div class="output-line dim"># try a starter pack</div>
-          <div class="output-line"><span class="prompt">$</span> <span class="cmd">brew install eza zoxide ripgrep fd fzf git-delta lazygit glow bat tldr procs dust starship helix neovim jq</span></div>
+          <div class="output-line"><span class="prompt">$</span> <span class="cmd">brew install eza zoxide ripgrep fd fzf git-delta lazygit glow bat starship helix neovim jq</span></div>
           <div class="output-line"><span class="prompt">$</span> <span class="cmd">winget install eza-community.eza ajeetdsouza.zoxide BurntSushi.ripgrep.MSVC sharkdp.fd junegunn.fzf dandavison.delta JesseDuffield.lazygit charmbracelet.glow sharkdp.bat Helix.Helix Neovim.Neovim jqlang.jq Starship.Starship</span></div>
-          <div class="output-line"><span class="prompt">$</span> <span class="cmd">cargo install gittype tealdeer procs du-dust</span> &nbsp;&amp;&amp;&nbsp; <span class="cmd">cargo install --locked serie</span></div>
+          <div class="output-line"><span class="prompt">$</span> <span class="cmd">cargo install gittype</span> &nbsp;&amp;&amp;&nbsp; <span class="cmd">cargo install --locked serie</span></div>
         </div>
       </div>
     </div>
@@ -1081,7 +986,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 28: THANK YOU -->
-<div class="slide thank-slide" data-slide="28" data-title="thank you">
+<div class="slide thank-slide" data-slide="25" data-title="thank you">
   <div class="slide-content" style="text-align:center">
     <div style="font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;margin:12px 0 20px;min-height:1.25em">
       <span id="typedThankYou"></span><span class="cursor-blink" id="thankYouCursor"></span>
@@ -1089,12 +994,12 @@ big{font-size:1.4em}
     <div style="font-size:clamp(1rem,1.8vw,1.35rem);color:#00ff4199">
       <div><span class="prompt">$</span> <span class="cmd" id="typedBashrc"></span><span class="cursor-blink" id="bashrcCursor" style="display:none"></span></div>
       <div class="spacer"></div>
-      <div class="output-line dim">Intro to Some Terminal Tools · 29 slides</div>
+      <div class="output-line dim">Intro to Some Terminal Tools · 26 slides</div>
       <div class="spacer"></div>
       <div class="tag-wrap" style="color:#00ff4144">
         <span class="tag">eza</span><span class="tag">zoxide</span><span class="tag">superfile</span><span class="tag">ripgrep</span><span class="tag">fd</span><span class="tag">fzf</span>
-        <span class="tag">delta</span><span class="tag">lazygit</span><span class="tag">glow</span><span class="tag">bat</span><span class="tag">tldr</span><span class="tag">btop4win</span>
-        <span class="tag">procs</span><span class="tag">dust</span><span class="tag">kew</span><span class="tag">helix</span><span class="tag">vim</span><span class="tag">neovim</span>
+        <span class="tag">delta</span><span class="tag">lazygit</span><span class="tag">glow</span><span class="tag">bat</span><span class="tag">btop4win</span>
+        <span class="tag">kew</span><span class="tag">helix</span><span class="tag">vim</span><span class="tag">neovim</span>
         <span class="tag">gittype</span><span class="tag">serie</span><span class="tag">jq</span><span class="tag">starship</span>
       </div>
       <div class="spacer"></div>
@@ -1115,7 +1020,7 @@ big{font-size:1.4em}
       <span id="statusPercent">0%</span>
       <span class="progress-bar-bg"><span class="progress-bar-fill" id="statusBarFill" style="width:0%"></span></span>
     </span>
-    <span class="slide-num" id="slideNum">01 / 29</span>
+    <span class="slide-num" id="slideNum">01 / 26</span>
   </div>
 </div>
 
