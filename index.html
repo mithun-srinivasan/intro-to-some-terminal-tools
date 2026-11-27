@@ -16,24 +16,6 @@ body{display:flex;flex-direction:column}
 .slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
 .slide.exit-left{opacity:0;transform:translateX(-60px)}
 .slide.exit-right{opacity:0;transform:translateX(60px)}
-.slide.exit-last{opacity:0;transform:translateX(-60px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);pointer-events:none}
-.slide.last-active .gradient-bg{animation:gradientShift 8s ease infinite}
-.slide.last-active .confetti-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
-.slide.last-active .typewriter{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:clamp(1.5rem,4vw,3rem);font-weight:700;color:#00ff41;opacity:0}
-.slide.last-active .typewriter.visible{opacity:1;animation:typeIn .6s forwards}
-.slide.last-active .qr-code{position:absolute;top:30px;right:30px;width:80px;height:80px;border:1px solid #00ff4133;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#1a1a1a}
-.slide.last-active .qr-code img{max-width:60px;max-height:60px}
-.slide.last-active .social-links{position:absolute;bottom:30px;left:30px;display:flex;gap:12px}
-.slide.last-active .social-link{width:32px;height:32px;border:1px solid #00ff4133;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#00ff41;transition:all .3s}
-.slide.last-active .social-link:hover{background:#00ff41;color:#0a0a0a}
-.slide.last-active .summary-card{position:absolute;bottom:120px;left:50%;transform:translateX(-50%);background:#1a1a1a;padding:20px;border:1px solid #00ff4133;border-radius:8px;width:90%;max-width:800px}
-.slide.last-active .summary-card h3{font-size:clamp(1rem,2vw,1.2rem);color:#00ff41;margin-bottom:12px}
-.slide.last-active .summary-card .tool-tag{display:inline-block;padding:2px 6px;border:1px solid #00ff4133;font-size:.65rem;color:#00ff4199;margin-right:4px;margin-bottom:4px;margin-top:4px}
-.slide.last-active .matrix-slow{opacity:.05!important}
-.slide.last-active .floating-badge{position:absolute;width:20px;height:20px;border:1px solid #00ff4133;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#00ff41;animation:float 3s ease-in-out infinite}
-.slide.last-active .terminal-input{position:absolute;bottom:80px;left:30px;width:80%;max-width:600px;padding:10px;font-family:'Fira Code',monospace;font-size:clamp(.7rem,1vw,.8rem);background:#1a1a1a;border:1px solid #00ff4133;color:#00ff41}
-@keyframes gradientShift{0%{background:linear-gradient(135deg,#0a0a0a,#1a1a1a)}50%{background:linear-gradient(135deg,#1a1a1a,#0a0a0a)}100%{background:linear-gradient(135deg,#0a0a0a,#1a1a1a)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
 .scanlines{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,65,.03) 2px,rgba(0,255,65,.03) 4px)}
 .scanlines::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at center,transparent 0%,rgba(0,0,0,.4) 100%);pointer-events:none}
 .status-bar{height:32px;background:#0d0d0d;border-top:1px solid #00ff4122;display:flex;align-items:center;padding:0 20px;font-size:13px;color:#00ff4199;flex-shrink:0;z-index:9999;position:relative}
@@ -128,6 +110,23 @@ big{font-size:1.4em}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font-size:clamp(.7rem,1.1vw,.85rem);margin:8px 0}
 .two-col .label{color:#00ff4199}
 .two-col .value{color:#00ff41}
+.mention-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px;width:100%;margin:8px 0}
+.mention{display:flex;flex-direction:column;gap:2px;padding:7px 0;border-bottom:1px solid #00ff4111}
+.mention .name{color:#00ff41;font-weight:500;font-size:clamp(.78rem,1.15vw,.95rem)}
+.mention .desc{color:#00ff4177;font-size:clamp(.65rem,1vw,.8rem)}
+.overview{position:fixed;inset:0;z-index:10000;background:#0a0a0a;display:none;flex-direction:column;padding:36px 48px;overflow-y:auto}
+.overview.open{display:flex}
+.overview-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:clamp(.8rem,1.2vw,1rem);color:#00ff41;margin-bottom:18px}
+.overview-hint{margin-left:auto;color:#00ff4166;font-size:clamp(.65rem,1vw,.78rem)}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.overview-item{display:flex;align-items:baseline;gap:10px;padding:10px 12px;background:#0d0d0d;border:1px solid #00ff4122;color:#00ff4199;font-family:inherit;font-size:clamp(.72rem,1.1vw,.9rem);text-align:left;cursor:pointer;transition:all .2s}
+.overview-item .num{color:#00ff4155;font-size:.75em;flex-shrink:0}
+.overview-item:hover,.overview-item:focus-visible{border-color:#00ff41;color:#00ff41;background:#111;outline:none}
+.overview-item.current{border-color:#00ff41;color:#00ff41}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .matrix-rain{display:none}
+}
 </style>
 </head>
 <body>
@@ -137,7 +136,7 @@ big{font-size:1.4em}
 <div class="slides-container" id="slidesContainer">
 
 <!-- SLIDE 0: TITLE + MATRIX RAIN -->
-<div class="slide active" data-slide="0">
+<div class="slide active" data-slide="0" data-title="title">
   <div class="matrix-rain" id="matrixRain"><canvas id="matrixCanvas"></canvas></div>
   <div class="slide-content" style="text-align:center;z-index:3">
     <div style="font-size:clamp(.75rem,1.2vw,.9rem);color:#00ff4133;margin-bottom:20px;letter-spacing:6px;text-transform:uppercase">INTRO TO SOME TERMINAL TOOLS</div>
@@ -151,7 +150,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 1: ABOUT ME -->
-<div class="slide" data-slide="1">
+<div class="slide" data-slide="1" data-title="about">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">cat about_mithun.md</span></div>
     <div class="spacer-sm"></div>
@@ -169,8 +168,40 @@ big{font-size:1.4em}
   </div>
 </div>
 
-<!-- SLIDE 2: eza -->
-<div class="slide" data-slide="2">
+<!-- SLIDE 2: SETUP -->
+<div class="slide" data-slide="2" data-title="setup">
+  <div class="slide-content">
+    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">which package-manager</span></div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output">
+      <div class="output-line data">setup</div>
+      <div class="output-line dim">One package manager, three tools, one week. That's the whole plan.</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output" style="font-size:clamp(.7rem,1.1vw,.85rem)">
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">brew install eza fzf bat</span></div>
+      <div class="output-line dim">  macOS / Linux (Homebrew)</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">winget install eza-community.eza junegunn.fzf sharkdp.bat</span></div>
+      <div class="output-line dim">  Windows (winget) · scoop also works</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">sudo apt install ripgrep fd-find bat fzf</span></div>
+      <div class="output-line dim">  Debian / Ubuntu · some names differ (fd-find, batcat)</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">cargo install gittype du-dust</span></div>
+      <div class="output-line dim">  Rust tools, straight from crates.io</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay msg-warning"><span class="prefix">!</span>Don't install all 22 at once. Start with eza, fzf, bat — add one per week.</div>
+    <div class="fade-in-delay two-col">
+      <span class="label">Shell hook:</span><span class="value">eval "$(zoxide init bash)" · starship</span>
+      <span class="label">Aliases:</span><span class="value">~/.bashrc · ~/.zshrc · $PROFILE</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: eza -->
+<div class="slide" data-slide="3" data-title="eza">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">eza --icons -l --git</span></div>
     <div class="spacer-sm"></div>
@@ -208,7 +239,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 3: zoxide -->
-<div class="slide" data-slide="3">
+<div class="slide" data-slide="4" data-title="zoxide">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">zoxide init</span></div>
     <div class="spacer-sm"></div>
@@ -242,7 +273,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 4: superfile -->
-<div class="slide" data-slide="4">
+<div class="slide" data-slide="5" data-title="superfile">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">spf</span></div>
     <div class="spacer-sm"></div>
@@ -279,7 +310,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 5: ripgrep -->
-<div class="slide" data-slide="5">
+<div class="slide" data-slide="6" data-title="ripgrep">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">rg TODO</span></div>
     <div class="spacer-sm"></div>
@@ -313,7 +344,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 6: fd -->
-<div class="slide" data-slide="6">
+<div class="slide" data-slide="7" data-title="fd">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">fd .java</span></div>
     <div class="spacer-sm"></div>
@@ -348,7 +379,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 7: fzf -->
-<div class="slide" data-slide="7">
+<div class="slide" data-slide="8" data-title="fzf">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">fzf</span></div>
     <div class="spacer-sm"></div>
@@ -382,7 +413,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 8: delta -->
-<div class="slide" data-slide="8">
+<div class="slide" data-slide="9" data-title="delta">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">git config --global core.pager delta</span></div>
     <div class="spacer-sm"></div>
@@ -416,7 +447,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 9: lazygit -->
-<div class="slide" data-slide="9">
+<div class="slide" data-slide="10" data-title="lazygit">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">lazygit</span></div>
     <div class="spacer-sm"></div>
@@ -453,7 +484,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 10: glow -->
-<div class="slide" data-slide="10">
+<div class="slide" data-slide="11" data-title="glow">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">glow README.md</span></div>
     <div class="spacer-sm"></div>
@@ -486,7 +517,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 11: bat -->
-<div class="slide" data-slide="11">
+<div class="slide" data-slide="12" data-title="bat">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">bat Demo.java</span></div>
     <div class="spacer-sm"></div>
@@ -520,8 +551,40 @@ big{font-size:1.4em}
   </div>
 </div>
 
-<!-- SLIDE 12: btop4win -->
-<div class="slide" data-slide="12">
+<!-- SLIDE 13: tldr -->
+<div class="slide" data-slide="13" data-title="tldr">
+  <div class="slide-content">
+    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">tldr tar</span></div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output">
+      <div class="output-line data">tldr</div>
+      <div class="output-line dim">Simplified man pages — examples first, no wall of flags</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output" style="font-size:clamp(.7rem,1.1vw,.85rem)">
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">tldr tar</span></div>
+      <div class="output-line data">  tar -czf archive.tar.gz dir/   # create</div>
+      <div class="output-line data">  tar -xf archive.tar.gz         # extract</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">tldr --update</span></div>
+      <div class="output-line dim">  Refresh the local page cache</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">tldr -p linux rsync</span></div>
+      <div class="output-line dim">  Platform-specific examples</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">tldr git rebase</span></div>
+      <div class="output-line dim">  Multi-word pages for subcommands</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay two-col">
+      <span class="label">Replaces:</span><span class="value">man · --help · Stack Overflow</span>
+      <span class="label">Client:</span><span class="value">tealdeer (fast Rust client)</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 14: btop4win -->
+<div class="slide" data-slide="14" data-title="btop4win">
   <div class="slide-content" style="text-align:center">
     <div class="fade-in-delay" style="text-align:left;display:inline-block;width:100%;max-width:600px">
       <div><span class="prompt">$</span> <span class="cmd">btop4win</span></div>
@@ -559,8 +622,74 @@ big{font-size:1.4em}
   </div>
 </div>
 
-<!-- SLIDE 13: kew -->
-<div class="slide" data-slide="13">
+<!-- SLIDE 15: procs -->
+<div class="slide" data-slide="15" data-title="procs">
+  <div class="slide-content">
+    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">procs</span></div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output">
+      <div class="output-line data">procs</div>
+      <div class="output-line dim">Modern ps — color, tree view, readable columns</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output" style="font-size:clamp(.7rem,1.1vw,.85rem)">
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">procs</span></div>
+      <div class="output-line data">  PID  USER    CPU  MEM  COMMAND</div>
+      <div class="output-line data">  142  mithun  2.1  4.5  code</div>
+      <div class="output-line data">  203  mithun  1.8  2.1  firefox</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">procs --tree</span></div>
+      <div class="output-line dim">  Parent/child process tree</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">procs firefox</span></div>
+      <div class="output-line dim">  Filter by name, user, or port</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">procs --sortd cpu</span></div>
+      <div class="output-line dim">  Sort by CPU, descending</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay two-col">
+      <span class="label">Replaces:</span><span class="value">ps aux · top</span>
+      <span class="label">Install:</span><span class="value">brew · cargo install procs</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 16: dust -->
+<div class="slide" data-slide="16" data-title="dust">
+  <div class="slide-content">
+    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">dust</span></div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output">
+      <div class="output-line data">dust</div>
+      <div class="output-line dim">Intuitive du — a tree and bar chart of what's eating disk</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output" style="font-size:clamp(.7rem,1.1vw,.85rem)">
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">dust</span></div>
+      <div class="output-line data">  12G ┌── node_modules</div>
+      <div class="output-line data">   4G ├── target</div>
+      <div class="output-line data"> 800M └── .git</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">dust -d 2</span></div>
+      <div class="output-line dim">  Limit the tree depth</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">dust -r</span></div>
+      <div class="output-line dim">  Reverse — smallest first</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">dust ~/Downloads</span></div>
+      <div class="output-line dim">  Inspect a specific directory</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay two-col">
+      <span class="label">Replaces:</span><span class="value">du -sh * | sort -h</span>
+      <span class="label">Crate:</span><span class="value">du-dust · binary: dust</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 17: kew -->
+<div class="slide" data-slide="17" data-title="kew">
   <div class="slide-content" style="text-align:center">
     <div class="fade-in-delay" style="text-align:left;display:inline-block;width:100%;max-width:600px">
       <div><span class="prompt">$</span> <span class="cmd">kew</span></div>
@@ -600,7 +729,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 14: Helix -->
-<div class="slide" data-slide="14">
+<div class="slide" data-slide="18" data-title="Helix">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">hx</span></div>
     <div class="spacer-sm"></div>
@@ -640,7 +769,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 15: Vim -->
-<div class="slide" data-slide="15">
+<div class="slide" data-slide="19" data-title="Vim">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">vim</span></div>
     <div class="spacer-sm"></div>
@@ -674,7 +803,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 16: Neovim -->
-<div class="slide" data-slide="16">
+<div class="slide" data-slide="20" data-title="Neovim">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">nvim</span></div>
     <div class="spacer-sm"></div>
@@ -708,7 +837,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 17: gittype -->
-<div class="slide" data-slide="17">
+<div class="slide" data-slide="21" data-title="gittype">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">gittype</span></div>
     <div class="spacer-sm"></div>
@@ -748,7 +877,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 18: serie -->
-<div class="slide" data-slide="18">
+<div class="slide" data-slide="22" data-title="serie">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">serie</span></div>
     <div class="spacer-sm"></div>
@@ -787,7 +916,7 @@ big{font-size:1.4em}
 </div>
 
 <!-- SLIDE 19: jq -->
-<div class="slide" data-slide="19">
+<div class="slide" data-slide="23" data-title="jq">
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">jq .</span></div>
     <div class="spacer-sm"></div>
@@ -820,8 +949,73 @@ big{font-size:1.4em}
   </div>
 </div>
 
-<!-- SLIDE 20: Q&A -->
-<div class="slide" data-slide="20">
+<!-- SLIDE 24: starship -->
+<div class="slide" data-slide="24" data-title="starship">
+  <div class="slide-content">
+    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">starship init bash</span></div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output">
+      <div class="output-line data">starship</div>
+      <div class="output-line dim">Cross-shell prompt — git branch, language versions, exit codes</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay ascii-box" style="font-size:clamp(.55rem,.9vw,.75rem);line-height:1.5;text-align:center;color:#00ff41">
+      ┌─ starship ──────────────────────────┐<br>
+      │  ~/dev/app  main ✚1  v20.11.1       │<br>
+      │  ❯ npm test                         │<br>
+      │  ✓ 42 passed in 1.2s   took 3s      │<br>
+      │  ~/dev/app  main  ❯                 │<br>
+      └──────────────────────────────────────┘
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output" style="font-size:clamp(.65rem,1vw,.8rem)">
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">eval "$(starship init bash)"</span></div>
+      <div class="output-line dim">  bash / zsh / fish — add to your rc file</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">Invoke-Expression (&amp;starship init powershell)</span></div>
+      <div class="output-line dim">  PowerShell — add to $PROFILE</div>
+      <div class="spacer-sm"></div>
+      <div class="output-line"><span class="prompt">$</span> <span class="cmd">starship preset nerd-font-symbols -o ~/.config/starship.toml</span></div>
+      <div class="output-line dim">  Start from a built-in preset</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay two-col">
+      <span class="label">Replaces:</span><span class="value">hand-rolled PS1 in .bashrc</span>
+      <span class="label">Install:</span><span class="value">brew · winget Starship.Starship</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 25: HONORABLE MENTIONS -->
+<div class="slide" data-slide="25" data-title="honorable mentions">
+  <div class="slide-content">
+    <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">ls ~/bin/honorable-mentions</span></div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay output">
+      <div class="output-line data">honorable mentions</div>
+      <div class="output-line dim">Eight more rabbit holes — one line each, no slides</div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay mention-grid">
+      <div class="mention"><span class="name">atuin</span><span class="desc">searchable shell history · optional sync across machines</span></div>
+      <div class="mention"><span class="name">zellij</span><span class="desc">terminal multiplexer with sane defaults · tmux alternative</span></div>
+      <div class="mention"><span class="name">yazi</span><span class="desc">fast TUI file manager · vim keys, image preview</span></div>
+      <div class="mention"><span class="name">hyperfine</span><span class="desc">benchmark commands · warmups, runs, statistics</span></div>
+      <div class="mention"><span class="name">xh</span><span class="desc">friendly HTTP client · xh GET api/users</span></div>
+      <div class="mention"><span class="name">tokei</span><span class="desc">count lines of code by language</span></div>
+      <div class="mention"><span class="name">bandwhich</span><span class="desc">per-process network usage in the terminal</span></div>
+      <div class="mention"><span class="name">just</span><span class="desc">command runner · a saner Makefile</span></div>
+    </div>
+    <div class="spacer-sm"></div>
+    <div class="fade-in-delay two-col">
+      <span class="label">Rule:</span><span class="value">one new tool a week, not one a minute</span>
+      <span class="label">Find more:</span><span class="value">github.com/ibraheemdev/modern-unix</span>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 26: Q&A -->
+<div class="slide" data-slide="26" data-title="Q&amp;A">
   <div class="slide-content" style="text-align:center">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">./qa --session</span></div>
     <div class="spacer"></div>
@@ -839,14 +1033,14 @@ big{font-size:1.4em}
   </div>
 </div>
 
-<!-- SLIDE 21: END -->
-<div class="slide end-slide" data-slide="21">
+<!-- SLIDE 27: RECAP -->
+<div class="slide end-slide" data-slide="27" data-title="recap">
   <div class="slide-content" style="text-align:center;height:100%;padding-top:0">
     <div class="scroll-up">
       <div class="scroll-content">
         <div style="font-size:clamp(.9rem,1.4vw,1.1rem);color:#00ff4166;margin-bottom:18px">
           <div class="output-line dim">[SESSION LOG] 2026-09-01</div>
-          <div class="output-line dim">> 18 tools presented · recap + install notes</div>
+          <div class="output-line dim">> 22 tools + 8 honorable mentions · recap + install notes</div>
           <div class="output-line dim">> scroll to read · mouse wheel or ↑ ↓</div>
         </div>
         <div class="divider"></div>
@@ -861,7 +1055,10 @@ big{font-size:1.4em}
           <div class="row"><span class="name">lazygit</span><span class="meta">git TUI · jesseduffield/lazygit</span></div>
           <div class="row"><span class="name">glow</span><span class="meta">render Markdown in-terminal · charmbracelet/glow</span></div>
           <div class="row"><span class="name">bat</span><span class="meta">cat + syntax highlight · sharkdp/bat</span></div>
+          <div class="row"><span class="name">tldr</span><span class="meta">example-first man pages · tealdeer · tldr.sh</span></div>
           <div class="row"><span class="name">btop4win</span><span class="meta">Windows port of btop system monitor</span></div>
+          <div class="row"><span class="name">procs</span><span class="meta">modern ps · color, tree, filters · dalance/procs</span></div>
+          <div class="row"><span class="name">dust</span><span class="meta">intuitive du · bootandy/dust</span></div>
           <div class="row"><span class="name">kew</span><span class="meta">terminal music player · keyboard TUI</span></div>
           <div class="row"><span class="name">helix</span><span class="meta">modal editor, built-in LSP · hx · helix-editor.com</span></div>
           <div class="row"><span class="name">vim</span><span class="meta">classic modal editor · vimtutor · vim.org</span></div>
@@ -869,21 +1066,22 @@ big{font-size:1.4em}
           <div class="row"><span class="name">gittype</span><span class="meta">type real repo code · cargo install gittype</span></div>
           <div class="row"><span class="name">serie</span><span class="meta">rich git graph (Kitty/iTerm images) · cargo install --locked serie</span></div>
           <div class="row"><span class="name">jq</span><span class="meta">JSON query language · jqlang/jq</span></div>
+          <div class="row"><span class="name">starship</span><span class="meta">cross-shell prompt · starship.rs</span></div>
         </div>
         <div class="spacer-sm"></div>
         <div class="end-install">
           <div class="output-line dim"># try a starter pack</div>
-          <div class="output-line"><span class="prompt">$</span> <span class="cmd">brew install eza zoxide ripgrep fd fzf git-delta lazygit glow bat helix neovim jq</span></div>
-          <div class="output-line"><span class="prompt">$</span> <span class="cmd">winget install Helix.Helix Neovim.Neovim jqlang.jq</span></div>
-          <div class="output-line"><span class="prompt">$</span> <span class="cmd">cargo install gittype</span> &nbsp;&amp;&amp;&nbsp; <span class="cmd">cargo install --locked serie</span></div>
+          <div class="output-line"><span class="prompt">$</span> <span class="cmd">brew install eza zoxide ripgrep fd fzf git-delta lazygit glow bat tldr procs dust starship helix neovim jq</span></div>
+          <div class="output-line"><span class="prompt">$</span> <span class="cmd">winget install eza-community.eza ajeetdsouza.zoxide BurntSushi.ripgrep.MSVC sharkdp.fd junegunn.fzf dandavison.delta JesseDuffield.lazygit charmbracelet.glow sharkdp.bat Helix.Helix Neovim.Neovim jqlang.jq Starship.Starship</span></div>
+          <div class="output-line"><span class="prompt">$</span> <span class="cmd">cargo install gittype tealdeer procs du-dust</span> &nbsp;&amp;&amp;&nbsp; <span class="cmd">cargo install --locked serie</span></div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- SLIDE 22: THANK YOU -->
-<div class="slide thank-slide" data-slide="22">
+<!-- SLIDE 28: THANK YOU -->
+<div class="slide thank-slide" data-slide="28" data-title="thank you">
   <div class="slide-content" style="text-align:center">
     <div style="font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;margin:12px 0 20px;min-height:1.25em">
       <span id="typedThankYou"></span><span class="cursor-blink" id="thankYouCursor"></span>
@@ -891,12 +1089,13 @@ big{font-size:1.4em}
     <div style="font-size:clamp(1rem,1.8vw,1.35rem);color:#00ff4199">
       <div><span class="prompt">$</span> <span class="cmd" id="typedBashrc"></span><span class="cursor-blink" id="bashrcCursor" style="display:none"></span></div>
       <div class="spacer"></div>
-      <div class="output-line dim">Intro to Some Terminal Tools · 23 slides</div>
+      <div class="output-line dim">Intro to Some Terminal Tools · 29 slides</div>
       <div class="spacer"></div>
       <div class="tag-wrap" style="color:#00ff4144">
         <span class="tag">eza</span><span class="tag">zoxide</span><span class="tag">superfile</span><span class="tag">ripgrep</span><span class="tag">fd</span><span class="tag">fzf</span>
-        <span class="tag">delta</span><span class="tag">lazygit</span><span class="tag">glow</span><span class="tag">bat</span><span class="tag">btop4win</span><span class="tag">kew</span>
-        <span class="tag">helix</span><span class="tag">vim</span><span class="tag">neovim</span><span class="tag">gittype</span><span class="tag">serie</span><span class="tag">jq</span>
+        <span class="tag">delta</span><span class="tag">lazygit</span><span class="tag">glow</span><span class="tag">bat</span><span class="tag">tldr</span><span class="tag">btop4win</span>
+        <span class="tag">procs</span><span class="tag">dust</span><span class="tag">kew</span><span class="tag">helix</span><span class="tag">vim</span><span class="tag">neovim</span>
+        <span class="tag">gittype</span><span class="tag">serie</span><span class="tag">jq</span><span class="tag">starship</span>
       </div>
       <div class="spacer"></div>
       <div class="output-line dim">Press <span style="color:#00ff41">←</span> or <span style="color:#00ff41">→</span> to restart</div>
@@ -916,8 +1115,16 @@ big{font-size:1.4em}
       <span id="statusPercent">0%</span>
       <span class="progress-bar-bg"><span class="progress-bar-fill" id="statusBarFill" style="width:0%"></span></span>
     </span>
-    <span class="slide-num" id="slideNum">01 / 23</span>
+    <span class="slide-num" id="slideNum">01 / 29</span>
   </div>
+</div>
+
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="overview-head">
+    <span><span class="prompt">$</span> <span class="cmd">ls slides/</span></span>
+    <span class="overview-hint">ESC or O to close · click a slide to jump</span>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
 </div>
 
 <script>
@@ -931,6 +1138,9 @@ big{font-size:1.4em}
   var slideNum = document.getElementById('slideNum');
   var statusBarFill = document.getElementById('statusBarFill');
   var statusPercent = document.getElementById('statusPercent');
+  var overview = document.getElementById('overview');
+  var overviewGrid = document.getElementById('overviewGrid');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function updateStatus(idx) {
     var pct = Math.round(((idx + 1) / totalSlides) * 100);
@@ -948,7 +1158,6 @@ big{font-size:1.4em}
     transitioning = true;
 
     var dir = idx > current ? 'right' : 'left';
-    var reverseDir = idx > current ? 'left' : 'right';
 
     slides[current].classList.remove('active');
     slides[current].classList.add('exit-' + dir);
@@ -956,16 +1165,66 @@ big{font-size:1.4em}
     slides[idx].classList.remove('exit-left','exit-right');
     slides[idx].classList.add('active');
 
-    var self = this;
     setTimeout(function(){
       slides[current].classList.remove('exit-left','exit-right');
       current = idx;
       updateStatus(current);
+      history.replaceState(null, '', '#' + (current + 1));
       transitioning = false;
     }, 500);
   }
 
+  function slideLabel(slide, i) {
+    if (slide.dataset.title) return slide.dataset.title;
+    var data = slide.querySelector('.output-line.data');
+    return data ? data.textContent.trim() : 'slide ' + (i + 1);
+  }
+
+  function buildOverview() {
+    if (!overviewGrid) return;
+    slides.forEach(function(slide, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'overview-item';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = String(i + 1).padStart(2, '0');
+      var label = document.createElement('span');
+      label.textContent = slideLabel(slide, i);
+      btn.appendChild(num);
+      btn.appendChild(label);
+      btn.addEventListener('click', function() {
+        toggleOverview(false);
+        goToSlide(i);
+      });
+      overviewGrid.appendChild(btn);
+    });
+  }
+
+  function toggleOverview(open) {
+    if (!overview) return;
+    var isOpen = typeof open === 'boolean' ? open : !overview.classList.contains('open');
+    overview.classList.toggle('open', isOpen);
+    overview.setAttribute('aria-hidden', String(!isOpen));
+    if (isOpen) {
+      Array.prototype.forEach.call(overviewGrid.children, function(el, i) {
+        el.classList.toggle('current', i === current);
+      });
+      var cur = overviewGrid.children[current];
+      if (cur) cur.focus();
+    }
+  }
+
+  buildOverview();
+
   document.addEventListener('keydown', function(e) {
+    if (overview && overview.classList.contains('open')) {
+      if (e.key === 'Escape' || e.key === 'o' || e.key === 'O') {
+        e.preventDefault();
+        toggleOverview(false);
+      }
+      return;
+    }
     var recapSlide = document.querySelector('.end-slide');
     var onRecap = recapSlide && current === Array.prototype.indexOf.call(slides, recapSlide);
 
@@ -996,7 +1255,10 @@ big{font-size:1.4em}
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
       goToSlide(current - 1);
-    } else if (e.key === 'Escape') {
+    } else if (e.key === 'Escape' || e.key === 'o' || e.key === 'O') {
+      e.preventDefault();
+      toggleOverview(true);
+    } else if (e.key === 'Home') {
       e.preventDefault();
       goToSlide(0);
     } else if (e.key === 'g' && e.ctrlKey) {
@@ -1014,6 +1276,7 @@ big{font-size:1.4em}
     touchStartY = e.changedTouches[0].screenY;
   });
   document.addEventListener('touchend', function(e) {
+    if (overview && overview.classList.contains('open')) return;
     var dx = touchStartX - e.changedTouches[0].screenX;
     var dy = touchStartY - e.changedTouches[0].screenY;
     if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
@@ -1023,7 +1286,10 @@ big{font-size:1.4em}
 
   // click nav
   document.addEventListener('click', function(e) {
-    if (e.target.closest('.status-bar')) return;
+    if (e.target.closest('.status-bar, .overview')) return;
+    if (e.target.closest('a, button, input, textarea, select, label')) return;
+    if (window.getSelection && String(window.getSelection()).length) return;
+    if (e.target.closest('.end-slide, .thank-slide')) return;
     var rect = document.body.getBoundingClientRect();
     if (e.clientX < rect.width * 0.4) goToSlide(current - 1);
     else if (e.clientX > rect.width * 0.6) goToSlide(current + 1);
@@ -1037,6 +1303,12 @@ big{font-size:1.4em}
     var subtitle = document.getElementById('subtitleLine');
     var i = 0;
     var speed = 55;
+    if (reduceMotion) {
+      el.textContent = text;
+      cursor.style.display = 'none';
+      subtitle.style.opacity = '1';
+      return;
+    }
     function type() {
       if (i < text.length) {
         el.textContent += text.charAt(i);
@@ -1054,6 +1326,7 @@ big{font-size:1.4em}
 
   // SLIDE 0: Matrix rain (on title)
   (function matrixRain() {
+    if (reduceMotion) return;
     var canvas = document.getElementById('matrixCanvas');
     var container = document.getElementById('matrixRain');
     if (!canvas || !container) return;
@@ -1140,6 +1413,13 @@ big{font-size:1.4em}
     function startTypewriter() {
       if (typingStarted) return;
       typingStarted = true;
+      if (reduceMotion) {
+        if (typedThank) typedThank.textContent = 'THANK YOU';
+        if (thankCursor) thankCursor.style.display = 'none';
+        if (bashrcCursor) bashrcCursor.style.display = 'inline-block';
+        if (typedBashrc) typedBashrc.textContent = 'source ~/.bashrc';
+        return;
+      }
       typeInto(typedThank, 'THANK YOU', 110, function() {
         timers.push(setTimeout(function() {
           if (thankCursor) thankCursor.style.display = 'none';
@@ -1169,6 +1449,7 @@ big{font-size:1.4em}
         stopAutoScroll();
         autoScrollPaused = false;
         thankSlide.scrollTop = 0;
+        if (reduceMotion) return;
         var duration = 5000;
         var start = null;
         function tick(now) {
@@ -1206,7 +1487,15 @@ big{font-size:1.4em}
     }
   })();
 
-  updateStatus(0);
+  var startIdx = 0;
+  var hashIdx = parseInt((location.hash || '').replace('#', ''), 10);
+  if (hashIdx >= 1 && hashIdx <= totalSlides) startIdx = hashIdx - 1;
+  if (startIdx > 0) {
+    slides[0].classList.remove('active');
+    slides[startIdx].classList.add('active');
+    current = startIdx;
+  }
+  updateStatus(current);
 })();
 </script>
 </body>
