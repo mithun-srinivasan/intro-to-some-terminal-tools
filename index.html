@@ -123,6 +123,18 @@ big{font-size:1.4em}
 .overview-item .num{color:#00ff4155;font-size:.75em;flex-shrink:0}
 .overview-item:hover,.overview-item:focus-visible{border-color:#00ff41;color:#00ff41;background:#111;outline:none}
 .overview-item.current{border-color:#00ff41;color:#00ff41}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.about-copy{margin-top:0;font-size:clamp(.72rem,1.05vw,.9rem)}
+.about-copy .output-line{padding:3px 0}
+.about-links{display:flex;flex-direction:column;gap:4px;font-size:clamp(.62rem,.88vw,.76rem);margin-top:4px}
+.about-links a{color:#00ff4199;text-decoration:none;display:block;width:fit-content;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.about-links a:hover{color:#00ff41;border-color:#00ff4166}
+.about-portrait{display:flex;flex-direction:column;align-items:center;gap:2px}
+.about-portrait .output-line{align-self:flex-start;font-size:clamp(.6rem,.85vw,.74rem);color:#00ff4166}
+.ascii-portrait{font-family:'Fira Code',monospace;font-size:clamp(.38rem,.5vw,.5rem);line-height:1;color:#00ff41;text-shadow:0 0 10px #00ff4133;margin:6px 0;padding:10px 12px;border:1px solid #00ff411f;background:#00ff4105;white-space:pre;user-select:none;max-width:100%;overflow:hidden}
+@media (max-width:760px){.slide{padding:40px 24px 32px}.about-grid{grid-template-columns:1fr;gap:16px}.about-portrait{display:none}.about-copy{min-width:0}.about-links a{overflow-wrap:anywhere}}
+@media (max-width:760px) and (min-height:760px){.about-portrait{display:flex;margin-top:2px}.ascii-portrait{font-size:.34rem}}
+@media (max-width:520px){.status-bar{padding:0 12px;font-size:11px}.status-progress{display:none}.slide-num{min-width:auto}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .matrix-rain{display:none}
@@ -154,16 +166,59 @@ big{font-size:1.4em}
   <div class="slide-content">
     <div class="fade-in-delay"><span class="prompt">$</span> <span class="cmd">cat about_mithun.md</span></div>
     <div class="spacer-sm"></div>
-    <div class="fade-in-delay output">
-      <div class="output-line data"># Hi! I'm Mithun!!</div>
-      <div class="output-line dim">Mithun Srinivasan · Chennai, India</div>
-      <div class="output-line dim">FOSS/Linux Enthusiast · Ambiverted Nerdy Techie</div>
-    </div>
-    <div class="spacer-sm"></div>
-    <div class="fade-in-delay output" style="font-size:clamp(.6rem,.95vw,.8rem)">
-      <div class="output-line"><span class="cmd">portfolio</span>  <a href="https://itsmithun06.notion.site/" target="_blank" style="color:#00ff4166">https://itsmithun06.notion.site/</a></div>
-      <div class="output-line"><span class="cmd">github</span>     <a href="https://github.com/mithun-srinivasan" target="_blank" style="color:#00ff4166">https://github.com/mithun-srinivasan</a></div>
-      <div class="output-line"><span class="cmd">linkedin</span>   <a href="https://www.linkedin.com/in/mithun-srinivasan-msec/" target="_blank" style="color:#00ff4166">https://www.linkedin.com/in/mithun-srinivasan-msec/</a></div>
+    <div class="about-grid">
+      <div class="fade-in-delay output about-copy">
+        <div class="output-line data"># Hi! I'm Mithun!!</div>
+        <div class="output-line dim">Mithun Srinivasan · Chennai, India</div>
+        <div class="spacer-sm"></div>
+        <div class="output-line">FOSS/Linux enthusiast. I live in the terminal, collect CLI tools, and share what I learn with the community.</div>
+        <div class="spacer-sm"></div>
+        <div class="output-line"><span class="cmd">focus</span>     <span class="dim">terminal tooling · Linux · open source</span></div>
+        <div class="output-line"><span class="cmd">now</span>       <span class="dim">building small things · writing notes</span></div>
+        <div class="output-line"><span class="cmd">talk</span>      <span class="dim">Intro to Some Terminal Tools</span></div>
+        <div class="output-line"><span class="cmd">community</span> <span class="dim">Codesapien · KanchiLUG</span></div>
+        <div class="spacer-sm"></div>
+        <div class="about-links">
+          <a href="https://itsmithun06.notion.site/" target="_blank"><span class="cmd">portfolio</span> → itsmithun06.notion.site</a>
+          <a href="https://github.com/mithun-srinivasan" target="_blank"><span class="cmd">github</span>    → github.com/mithun-srinivasan</a>
+          <a href="https://www.linkedin.com/in/mithun-srinivasan-msec/" target="_blank"><span class="cmd">linkedin</span>  → linkedin.com/in/mithun-srinivasan-msec</a>
+        </div>
+      </div>
+      <div class="fade-in-delay about-portrait">
+        <div class="output-line"><span class="prompt">$</span> <span class="cmd">cat me.txt</span></div>
+        <pre class="ascii-portrait" aria-hidden="true">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢀⣠⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⠀⠈⢤⣴⣿⣿⣿⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠴⣫⣏⣿⣿⡿⣷⣾⣿⣿⣿⣿⣿⣿⣿⣤⣴⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣶⣾⣾⣿⣿⣿⣿⣿⣿⣿⣿⢟⣿⣿⣿⡿⣿⣿⣿⣷⣦⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⣤⣷⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣟⣿⣿⣿⣿⣷⡍⢿⣿⣿⣿⡴⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢰⣿⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢰⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢿⣿⣿⣿⣿⣿⣿⣷⣦⡄⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⣄⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠿⠿⠿⠛⠿⠿⠟⠋⠁⠀⠀⡏⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣕⡄⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⣽⣿⣿⣿⣿⣿⣿⠟⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣟⢻⣾⣆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⣀⣾⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣾⣿⣿⣦⠀⠀⠀⠀⠀
+⠀⠀⠈⣿⣿⣿⣿⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀
+⠀⠀⢸⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢀⢀⠀⢸⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀
+⠀⠀⣾⣿⣿⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣴⣶⣞⣿⣟⣿⣿⠷⠤⠤⣼⢿⢻⣿⡿⡿⣷⣤⡀⠀⠀⠀
+⠀⢸⣿⣿⠻⣿⣿⣟⡇⢀⣴⣤⣶⣿⣿⣿⣿⣿⣿⣶⣤⣤⣾⣿⣿⣿⣿⣿⣿⣿⣷⣶⣖⠀⠸⣿⣯⣿⠀⡇⡇⠀⢺⣆⠀⠀
+⠀⢸⣽⣯⣄⣾⣿⣿⢷⠟⣻⠿⣛⣽⣿⣿⣿⣿⣿⣿⣿⠟⠻⣿⡿⣿⣟⣹⣿⣿⣩⠿⠿⠚⠀⡿⣿⡏⢤⡇⡇⠀⠸⠳⠴⠀
+⠀⣬⣻⣿⢸⡜⣿⣿⣿⠀⣧⣾⣿⠻⣿⣿⣏⠿⠟⣿⡍⠀⠀⠹⡟⠆⠘⠦⣴⣦⠶⠊⠀⠀⢰⠇⣿⡷⢼⣇⡇⡇⣄⠀⡀⠀
+⠘⢻⡟⠻⡞⣇⢻⣿⣿⡏⠛⢛⣏⣉⣻⣶⠔⠂⠀⣼⠁⠀⠀⠀⠹⣄⡀⠀⠀⠀⠀⣀⣀⡴⠟⠀⢱⡓⢾⣿⣧⣥⣿⣿⠇⡇
+⢸⣿⡇⠀⣧⠻⡈⣟⢁⢳⡀⠀⠀⠈⠉⢀⣀⣤⣾⠃⠀⠀⠀⠀⠀⠘⠍⠉⠉⠉⠉⠀⠀⠀⠀⠀⢸⡗⢾⣿⣿⣿⣿⣿⠀⠁
+⠈⢿⣷⣴⣼⣼⣧⣻⣾⠀⠉⠉⠛⠉⠉⠉⠁⠀⠁⠀⣀⠀⠀⢀⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣿⣿⣿⣿⣿⣄⠀
+⢠⠸⣿⣿⣿⣿⣿⣽⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⢦⣶⣿⣿⣿⣿⣿⡷⠃⠀⠀⢀⡀⠀⠀⠀⠀⠀⣟⣿⣿⣿⣿⣿⣿⣿⣿⠀
+⠀⡄⢹⣿⣿⣿⣿⣷⣿⡇⢀⠀⠀⠀⠀⢀⠀⠀⠀⠉⠉⠙⡿⡇⠁⠀⠀⠀⠀⠈⠙⣦⠀⠸⠀⠀⣿⣿⣿⣿⣿⣿⠉⣿⡏⠀
+⠀⠰⣸⣿⣿⣿⣿⣿⣿⣷⠘⣧⢀⡦⣴⡏⠀⠀⠀⣀⣠⣤⣄⣴⣶⣶⣦⣤⣤⠞⠳⠇⠀⠀⠀⣸⣿⣿⣿⣿⠇⣻⣿⡿⠃⠀
+⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⣧⠘⠇⠁⠙⣿⠛⠳⠿⠟⠛⠉⠉⠉⠉⠉⠀⠈⠁⠀⠀⠀⠀⠀⢠⠉⠛⠛⠟⠛⠛⠛⠁⠀⠀⠀
+⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣧⡀⣀⣶⣤⠀⠀⡀⠐⢤⣠⣤⣤⣤⠀⡀⠀⠀⠀⠀⠀⡓⣠⡷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠉⠛⠛⠛⠉⠙⠋⠉⣷⣿⣿⣿⣶⠀⡈⠊⠻⠿⠛⠛⠛⠃⠀⠀⠀⠀⠀⢀⣴⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣤⣿⣿⠁⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⡏⠻⣿⣿⣿⣿⣷⣤⡀⢀⡀⠀⠀⢀⣀⣠⣴⣿⣿⡿⠁⠀⣷⡠⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⡀⣼⣿⣿⣧⠀⠈⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠏⠁⠀⠀⣿⣿⡐⡀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⡨⢞⣿⣿⣿⣿⡂⠀⠰⣤⣍⣻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠀⠀⠀⠀⣿⡿⠀⠑⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⣀⠀⡌⢘⢁⣾⣼⣿⣿⣿⣷⡀⠠⠉⢻⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⠋⠀⠀⠀⠀⠀⡿⠏⠀⡀⡀⠀⠀⠀⠀⠀⠀⠀
+⡀⠀⢰⣶⡆⠀⠋⠀⢀⣿⣿⣿⣿⣿⣷⠀⠀⠈⠛⠻⠿⣿⣿⣿⣿⡿⡿⠛⠁⠀⠀⠀⢀⡾⢱⢀⠆⡆⢠⣅⠀⠀⠀⠀⠀⠀</pre>
+        <div class="output-line dim"># 1:1 scale · 0 dependencies</div>
+      </div>
     </div>
   </div>
 </div>
