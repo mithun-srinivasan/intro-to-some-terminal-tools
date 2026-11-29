@@ -3,6 +3,8 @@
 #### Thanks to https://www.codesapiens.in/
 #### it's just a simple presentation for KanchiLUG!!
 #### Thanks to http://kanchilug.wordpress.com/ and @HariharanUmapathi 
+#### it's just a simple presentation of a Talk for @chennaipy at their November month meetup at IMSc Chennai!!
+#### Thanks to @chennaipy 
 #### Presentation Link! 
 https://mithun-srinivasan.github.io/intro-to-some-terminal-tools/
 #### Portfolio
