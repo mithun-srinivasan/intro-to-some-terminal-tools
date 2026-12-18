@@ -144,7 +144,7 @@ dialog h2{font-size:1.6rem}
 <span class="c">$ fd --changed-within 1h</span>           <span class="d"># files touched in the last hour</span>
 <span class="c">$ rg parseDue</span>                     <span class="d"># who uses the new function?</span>
 <span class="c">$ rg -i "todo|fixme|password"</span>      <span class="d"># anything left behind?</span></pre></div>
-  <p class="note">Plain <code>git diff</code> does not show new, untracked files. An agent creates plenty of those.</p>
+  <p class="note">Plain <code>git diff</code> does not show new, untracked files. Open those with <code>bat dates.js</code>.</p>
 </div></section>
 
 <section class="slide" data-title="fzf"><div class="inner">
@@ -218,11 +218,28 @@ dialog h2{font-size:1.6rem}
   </div>
 </div></section>
 
+<section class="slide" data-title="When you need more"><div class="inner">
+  <h2>Need more? <em>Pick by problem.</em></h2>
+  <div class="grid">
+    <div class="card"><b>"It made a new file"</b><p>Read it with colours and line numbers.</p><code>bat</code></div>
+    <div class="card"><b>"It wrote a long plan"</b><p>Read Markdown properly, not as raw text.</p><code>glow</code></div>
+    <div class="card"><b>"I run two agents"</b><p>One pane each, and one for your tests.</p><code>zellij</code></div>
+    <div class="card"><b>"My laptop is on fire"</b><p>Find the process or local model eating it.</p><code>btop</code></div>
+    <div class="card"><b>"It says it's faster"</b><p>Time the old and new versions. Get proof.</p><code>hyperfine</code></div>
+    <div class="card"><b>"It forgets how to test"</b><p>One command for you and the agent.</p><code>just test</code></div>
+  </div>
+</div></section>
+
 <section class="slide" data-title="Starter setup"><div class="inner">
   <h2>Starter setup</h2>
-  <div class="term"><div>macOS / Linux with Homebrew</div><pre><span class="c">$ brew install fd ripgrep fzf git-delta lazygit jq</span></pre></div>
+  <div class="term"><div>macOS / Linux with Homebrew</div><pre><span class="c">$ brew install fd ripgrep fzf git-delta lazygit jq</span>
+<span class="d"># extras, when you need them</span>
+<span class="c">$ brew install bat glow zellij btop hyperfine just</span></pre></div>
   <div class="term" style="margin-top:20px"><div>Windows</div><pre><span class="c">&gt; winget install sharkdp.fd BurntSushi.ripgrep.MSVC junegunn.fzf</span>
-<span class="c">&gt; winget install dandavison.delta JesseDuffield.lazygit jqlang.jq</span></pre></div>
+<span class="c">&gt; winget install dandavison.delta JesseDuffield.lazygit jqlang.jq</span>
+<span class="d"># extras, when you need them</span>
+<span class="c">&gt; winget install sharkdp.bat charmbracelet.glow Zellij.Zellij</span>
+<span class="c">&gt; winget install aristocratos.btop4win sharkdp.hyperfine Casey.Just</span></pre></div>
   <p class="note">On Debian and Ubuntu, <code>fd</code> is packaged as <code>fd-find</code> and runs as <code>fdfind</code>. Older releases may not package delta or lazygit, so check their GitHub pages.</p>
 </div></section>
 
