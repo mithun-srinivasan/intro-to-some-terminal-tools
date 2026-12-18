@@ -126,6 +126,10 @@ big{font-size:1.4em}
 .overview-item .num{color:#00ff4155;font-size:.75em;flex-shrink:0}
 .overview-item:hover,.overview-item:focus-visible{border-color:#00ff41;color:#00ff41;background:#111;outline:none}
 .overview-item.current{border-color:#00ff41;color:#00ff41}
+.talk-switch{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;padding:0 20px;background:#ef7922;color:#1a1207;border:2px solid #1a1207;border-radius:999px;box-shadow:4px 4px 0 #fff8f1;font-weight:700;font-size:clamp(.8rem,1.2vw,1rem);text-decoration:none}
+.talk-switch:hover,.talk-switch:focus-visible{background:#f59e0b}
+.bar-switch{color:#fb923c;white-space:nowrap}
+@media (max-width:600px){.progress-bar-bg{display:none}.status-bar{padding:0 10px}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .matrix-rain{display:none}
@@ -149,6 +153,7 @@ big{font-size:1.4em}
       <span class="tag">← → navigate</span>
       <span class="tag">ESC overview</span>
     </div>
+    <a class="talk-switch" href="tai-connect/">Switch to the TAI Connect talk →</a>
   </div>
 </div>
 
@@ -1031,6 +1036,7 @@ big{font-size:1.4em}
     <span id="statusPrompt">mithun@terminal:~/tools $</span>
   </div>
   <div class="status-right">
+    <a class="bar-switch" href="tai-connect/">TAI Connect →</a>
     <span class="status-progress">
       <span id="statusPercent">0%</span>
       <span class="progress-bar-bg"><span class="progress-bar-fill" id="statusBarFill" style="width:0%"></span></span>

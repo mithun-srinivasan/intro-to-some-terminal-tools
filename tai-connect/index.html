@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your AI Agent Lives in the Terminal. Do You?</title>
+<meta name="description" content="A live demo talk by Mithun Srinivasan: review an AI coding agent's changes with fd, ripgrep, fzf, delta, lazygit and jq.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f1;--ink:#1a1207;--ink-2:#4b3f33;--orange:#ef7922;--orange-text:#e36a12;--amber:#f59e0b;--cream:#ffedd5;--yellow:#fde68a;--red:#fecaca;--mono:'Fira Code',ui-monospace,Consolas,monospace}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.deck{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;padding:40px clamp(20px,6vw,90px);overflow:auto;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .3s,transform .3s,visibility .3s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.inner{position:relative;z-index:1;width:100%;max-width:1120px;margin:auto}
+.slide::before,.slide::after{content:'';position:absolute;pointer-events:none}
+.slide::before{width:min(34vw,420px);aspect-ratio:1;right:4%;top:6%;background:var(--yellow);opacity:.75;border-radius:58% 42% 45% 55%/48% 58% 42% 52%}
+.slide::after{width:min(22vw,280px);aspect-ratio:1;left:2%;bottom:4%;background:var(--red);opacity:.45;border-radius:45% 55% 60% 40%/55% 45% 55% 45%}
+.slide.dark{background:var(--ink);color:#fff}
+.slide.dark::before,.slide.dark::after{background:var(--orange);opacity:.16}
+h1{font-size:clamp(2.3rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+h2{font-size:clamp(1.8rem,4.2vw,3.5rem);line-height:1.06;letter-spacing:-.04em;font-weight:800;margin-bottom:.5em}
+em{font-style:normal;color:var(--orange-text)}
+.dark em{color:#fb923c}
+p,li{font-size:clamp(1rem,1.75vw,1.45rem);line-height:1.45;color:var(--ink-2)}
+.dark p,.dark li{color:#f3e6d8}
+.lead{max-width:36ch;margin-top:1em}
+.badge{display:inline-block;background:var(--amber);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);padding:6px 14px;margin-bottom:22px;font-weight:700;font-size:clamp(.85rem,1.3vw,1.05rem);transform:rotate(-2deg)}
+.dark .badge{box-shadow:4px 4px 0 var(--orange);border-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.chip{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:9px 16px;font-weight:700;font-size:clamp(.9rem,1.4vw,1.15rem);text-decoration:none}
+a.chip:hover{background:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.card{background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.card b{display:block;color:var(--ink);font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:-.02em;margin-bottom:6px}
+.card code{display:inline-block;margin-top:14px}
+.dark .card{border-color:#fff;box-shadow:6px 6px 0 var(--orange)}
+.dark .card p{color:var(--ink-2)}
+code{font-family:var(--mono);font-size:.9em;font-weight:500;background:var(--cream);color:var(--ink);border-radius:6px;padding:2px 8px}
+.term{background:var(--ink);color:#f3e6d8;border:2px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--orange);overflow:hidden}
+.term>div{display:flex;gap:7px;align-items:center;padding:10px 16px;background:#33271a;font:500 .85rem var(--mono);color:#d6cbbf}
+.term>div::before{content:'● ● ●';color:var(--orange);margin-right:8px}
+.term pre{font:400 clamp(.78rem,1.35vw,1.12rem)/1.6 var(--mono);padding:18px 20px;overflow-x:auto}
+.c{color:#fdba74;font-weight:700}.d{color:#b3a595}
+.add{background:#17381f;color:#bbf7d0}.del{background:#4c1714;color:#fecaca}
+.add,.del{display:inline-block;min-width:100%}
+.note{margin-top:22px}
+ol,ul{padding-left:1.3em}
+li{margin:.45em 0}li::marker{color:var(--orange-text);font-weight:800}
+.card ul{margin-top:4px}
+.qr{width:min(260px,52vw);display:block;background:#fff;border:2px solid #fff;border-radius:16px;padding:14px;box-shadow:7px 7px 0 var(--orange)}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-top:2px solid var(--ink);background:#fff;font-weight:700;font-size:.95rem}
+.bar button,.bar a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 15px;font:inherit;text-decoration:none;cursor:pointer}
+.bar a{background:var(--orange);box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.bar button:hover{background:var(--cream)}.bar a:hover{background:var(--amber)}
+#num{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress{height:5px;background:var(--cream)}.progress i{display:block;height:100%;background:var(--orange);transition:width .3s}
+dialog{margin:auto;width:min(760px,92vw);max-height:84vh;border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);padding:24px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#1a1207b3}
+dialog h2{font-size:1.6rem}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#list button{min-height:44px;text-align:left;font:500 1rem 'DM Sans',sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;cursor:pointer}
+#list button:hover,#list [aria-current]{background:var(--yellow)}
+@media(max-width:760px){.grid,.two{grid-template-columns:1fr}.slide{padding:28px 20px}.card{padding:16px}.bar{padding:8px;gap:6px;font-size:.85rem}.bar button,.bar a{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{@page{size:1280px 720px;margin:0}html,body{height:auto;overflow:visible}body{display:block}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.deck{overflow:visible}.slide{position:relative;inset:auto;height:720px;opacity:1;visibility:visible;transform:none;break-after:page;overflow:hidden}.slide:last-child{break-after:auto}.bar,.progress,dialog{display:none}}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide active" data-title="Title"><div class="inner">
+  <span class="badge">Live demo · 15 minutes</span>
+  <h1>Your AI agent lives in the terminal. <em>Do you?</em></h1>
+  <p class="lead">Six small tools to keep up with the code it writes.</p>
+  <div class="chips"><span class="chip">Mithun Srinivasan</span><span class="chip">Talk proposal for TAI Connect 4.0</span><span class="chip">Chennai</span></div>
+</div></section>
+
+<section class="slide" data-title="About me"><div class="inner">
+  <h2>Vanakkam, I'm <em>Mithun</em></h2>
+  <div class="two">
+    <ul>
+      <li>CSE undergraduate at MSEC, and Data Science at IIT Madras</li>
+      <li>Technical Consultant at Upfinity</li>
+      <li>Open-source contributor in Chennai's FOSS community</li>
+    </ul>
+    <div class="card"><b>ditch-windows</b><p>My CLI and TUI that rebuilds a Windows 11 machine from one encrypted backup. Best Use of Gemma 4, Hacktoberfest Hack Day Chennai 2026.</p></div>
+  </div>
+  <div class="chips"><a class="chip" href="https://mithunsrinivasan.is-a.dev/">mithunsrinivasan.is-a.dev</a><a class="chip" href="https://github.com/mithun-srinivasan">github.com/mithun-srinivasan</a></div>
+</div></section>
+
+<section class="slide" data-title="The problem"><div class="inner">
+  <h2>Agents write fast. <em>We review slowly.</em></h2>
+  <div class="two">
+    <div class="term"><div>the agent</div><pre><span class="d">searches the code</span>
+<span class="d">edits 4 files</span>
+<span class="d">runs the tests</span>
+
+<span class="c">"Done! All tests pass."</span></pre></div>
+    <div class="term"><div>me</div><pre><span class="c">$ git diff</span>
+<span class="d">scroll…</span>
+<span class="d">scroll…</span>
+<span class="d">scroll…</span>
+"looks fine, I guess"</pre></div>
+  </div>
+  <p class="note">"Done" is a claim. The diff is the evidence.</p>
+</div></section>
+
+<section class="slide" data-title="Three questions"><div class="inner">
+  <h2>Ask <em>three questions</em> before you commit</h2>
+  <div class="grid">
+    <div class="card"><b>What did it touch?</b><p>Find the files and the code that changed.</p><code>fd</code> <code>rg</code> <code>fzf</code></div>
+    <div class="card"><b>Is the change right?</b><p>Read a diff that is easy on your eyes.</p><code>delta</code></div>
+    <div class="card"><b>What do I keep?</b><p>Stage the good lines. Discard the rest.</p><code>lazygit</code></div>
+  </div>
+  <p class="note">And <code>jq</code>, for all the JSON along the way.</p>
+</div></section>
+
+<section class="slide dark" data-title="Live demo"><div class="inner">
+  <span class="badge">Live demo</span>
+  <h2>An agent changed this repo. <em>Let's check it.</em></h2>
+  <div class="two">
+    <div class="card"><b>What I asked for</b><p>"Add an optional due date to tasks."</p></div>
+    <div class="card"><b>What it said</b><p>"Done! All tests pass."</p></div>
+  </div>
+  <p class="note">A small sample project, prepared for this talk. The next slides show each step.</p>
+</div></section>
+
+<section class="slide" data-title="fd + ripgrep"><div class="inner">
+  <h2><em>fd</em> finds files. <em>rg</em> finds code.</h2>
+  <div class="term"><div>~/todo-api</div><pre><span class="c">$ git status --short</span>               <span class="d"># start here: shows new files too</span>
+ M app.js
+ M package.json
+ M tests/app.test.js
+?? dates.js
+
+<span class="c">$ fd --changed-within 1h</span>           <span class="d"># files touched in the last hour</span>
+<span class="c">$ rg parseDue</span>                     <span class="d"># who uses the new function?</span>
+<span class="c">$ rg -i "todo|fixme|password"</span>      <span class="d"># anything left behind?</span></pre></div>
+  <p class="note">Plain <code>git diff</code> does not show new, untracked files. An agent creates plenty of those.</p>
+</div></section>
+
+<section class="slide" data-title="fzf"><div class="inner">
+  <h2><em>fzf</em> turns any list into a picker</h2>
+  <div class="term"><div>~/todo-api</div><pre><span class="c">$ git diff --name-only | fzf --preview "git diff {} | delta"</span>
+
+  tests/app.test.js   <span class="d">│ the diff for the file</span>
+  package.json        <span class="d">│</span>
+<span class="c">&gt; app.js</span>              <span class="d">│ you are pointing at</span>
+  3/3                 <span class="d">│ shows up here</span></pre></div>
+  <p class="note">Type a few letters, move up and down, read each change. With its shell setup, <code>Ctrl+R</code> searches your command history too.</p>
+</div></section>
+
+<section class="slide" data-title="delta"><div class="inner">
+  <h2><em>delta</em> makes the mistake visible</h2>
+  <div class="term"><div>git diff app.js</div><pre> function addTask(title, due) {
+<span class="del">-  if (!title.trim()) throw new Error("Title is required");</span>
+<span class="del">-  return db.insert({ title });</span>
+<span class="add">+  const dueDate = due ? parseDue(due) : null;</span>
+<span class="add">+  return db.insert({ title, dueDate });</span>
+ }</pre></div>
+  <p class="note">The due date works. But the check for empty titles is <em><b>gone</b></em>, and nobody asked for that.</p>
+  <p><code>git config --global core.pager delta</code></p>
+</div></section>
+
+<section class="slide" data-title="lazygit"><div class="inner">
+  <h2><em>lazygit</em>: keep the good, drop the bad</h2>
+  <div class="two">
+    <div class="term"><div>lazygit · files</div><pre><span class="c">space</span>   stage a file
+<span class="c">enter</span>   open it, line by line
+<span class="c">space</span>   stage the selected lines
+<span class="c">d</span>       discard <span class="d">(careful!)</span>
+<span class="c">c</span>       commit what is staged
+<span class="c">?</span>       show every key</pre></div>
+    <ul>
+      <li>Keep the due date</li>
+      <li>Bring back the title check</li>
+      <li>Run the tests again</li>
+      <li>Commit only what you understood</li>
+    </ul>
+  </div>
+  <p class="note">It is not all or nothing. You can accept half of a file.</p>
+</div></section>
+
+<section class="slide" data-title="jq"><div class="inner">
+  <h2><em>jq</em> reads the JSON so you don't have to</h2>
+  <div class="term"><div>~/todo-api</div><pre><span class="c">$ jq .dependencies package.json</span>               <span class="d"># did it add a package?</span>
+
+<span class="c">$ jq . response.json</span>                          <span class="d"># make it readable</span>
+
+<span class="c">$ jq '.steps[] | select(.ok == false)' run.json</span>
+{ "tool": "run_tests", "ok": false }          <span class="d"># sample agent log</span></pre></div>
+  <p class="note">Most AI APIs and tools speak JSON. Ask it a question instead of scrolling.</p>
+</div></section>
+
+<section class="slide" data-title="The routine"><div class="inner">
+  <h2>The whole routine, <em>one screen</em></h2>
+  <div class="two">
+    <ol>
+      <li><b>List it.</b> What changed, and what is new?</li>
+      <li><b>Search it.</b> Where is the new code used?</li>
+      <li><b>Read it.</b> Look hardest at deleted lines.</li>
+      <li><b>Sort it.</b> Stage the good, discard the bad.</li>
+      <li><b>Test it.</b> Run the tests yourself, then commit.</li>
+    </ol>
+    <div class="term"><div>tomorrow morning</div><pre><span class="c">$ git status --short</span>
+<span class="c">$ rg new_function</span>
+<span class="c">$ git diff</span>
+<span class="c">$ lazygit</span>
+<span class="c">$ run your tests</span></pre></div>
+  </div>
+</div></section>
+
+<section class="slide" data-title="Starter setup"><div class="inner">
+  <h2>Starter setup</h2>
+  <div class="term"><div>macOS / Linux with Homebrew</div><pre><span class="c">$ brew install fd ripgrep fzf git-delta lazygit jq</span></pre></div>
+  <div class="term" style="margin-top:20px"><div>Windows</div><pre><span class="c">&gt; winget install sharkdp.fd BurntSushi.ripgrep.MSVC junegunn.fzf</span>
+<span class="c">&gt; winget install dandavison.delta JesseDuffield.lazygit jqlang.jq</span></pre></div>
+  <p class="note">On Debian and Ubuntu, <code>fd</code> is packaged as <code>fd-find</code> and runs as <code>fdfind</code>. Older releases may not package delta or lazygit, so check their GitHub pages.</p>
+</div></section>
+
+<section class="slide" data-title="One tool a week"><div class="inner">
+  <span class="badge">The one rule</span>
+  <h1>Add <em>one tool a week.</em> Not nineteen at once.</h1>
+  <p class="lead">Start with delta. You already run git diff, so there is nothing new to learn.</p>
+  <div class="chips"><a class="chip" href="../">See all 19 tools in the original talk →</a></div>
+</div></section>
+
+<section class="slide dark" data-title="Thank you"><div class="inner two">
+  <div>
+    <h1>Nandri! <em>Questions?</em></h1>
+    <p class="lead">Let the agent type. You decide what ships.</p>
+    <div class="chips"><a class="chip" href="https://mithunsrinivasan.is-a.dev/">mithunsrinivasan.is-a.dev</a></div>
+  </div>
+  <div><img class="qr" src="qr.svg" width="240" height="240" alt="QR code linking to these slides"><p class="note">Scan for the slides</p></div>
+</div></section>
+
+</main>
+<div class="progress"><i id="fill"></i></div>
+<nav class="bar" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="menu">Slides</button>
+  <span id="num" aria-live="polite"></span>
+  <a href="../">Original talk</a>
+</nav>
+<dialog id="overview" aria-label="All slides"><h2>All slides</h2><div id="list"></div></dialog>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+  var $=function(id){return document.getElementById(id)},dlg=$('overview');
+  function go(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,n){s.classList.toggle('active',n===cur)});
+    slides[cur].scrollTop=0;
+    [].forEach.call($('list').children,function(b,n){n===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+    $('num').textContent=(cur+1)+' / '+slides.length;
+    $('fill').style.width=(cur+1)/slides.length*100+'%';
+    history.replaceState(null,'','#'+(cur+1));
+  }
+  slides.forEach(function(s,n){
+    var b=document.createElement('button');
+    b.textContent=(n+1)+'. '+s.dataset.title;
+    b.onclick=function(){dlg.close();go(n)};
+    $('list').appendChild(b);
+  });
+  $('prev').onclick=function(){go(cur-1)};
+  $('next').onclick=function(){go(cur+1)};
+  $('menu').onclick=function(){dlg.showModal()};
+  document.addEventListener('keydown',function(e){
+    if(dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key;
+    if(k===' '&&e.target.closest('a,button'))return;
+    if(k==='ArrowRight'||k==='PageDown'||k===' ')go(cur+1);
+    else if(k==='ArrowLeft'||k==='PageUp')go(cur-1);
+    else if(k==='Home')go(0);
+    else if(k==='End')go(slides.length-1);
+    else if(k==='Escape'||k==='o'||k==='O')dlg.showModal();
+    else return;
+    e.preventDefault();
+  });
+  var x=0,y=0,skip=false;
+  document.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY;skip=!!e.target.closest('pre')},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+    if(!skip&&!dlg.open&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));
+  });
+  window.addEventListener('hashchange',function(){go((parseInt(location.hash.slice(1),10)||1)-1)});
+  go((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

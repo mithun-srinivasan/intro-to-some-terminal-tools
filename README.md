@@ -7,5 +7,7 @@
 #### Thanks to https://github.com/Chennaipy
 #### Presentation Link! 
 https://mithun-srinivasan.github.io/intro-to-some-terminal-tools/
+#### TAI Connect 4.0 talk proposal: "Your AI Agent Lives in the Terminal. Do You?"
+https://mithun-srinivasan.github.io/intro-to-some-terminal-tools/tai-connect/
 #### Portfolio
 https://mithunsrinivasan.is-a.dev/
